@@ -90,6 +90,7 @@ class CharIds:
     S_AKANE_RIN = "akane_rin" # 明音凛（Akane Rin，1.4版本下半）
     S_ELYMS = "elyms"         # 曳尔沐（Elyms，1.5版本上半）
     S_EXE = "exe"             # Exe（Exe，1.5版本下半）
+    S_NITSA = "nitsa"         # 妮夏（Nitsa，1.6版本上半新限定）
 
     # S级常驻角色（万年不变，硬编码）
     S_ZAOWU = "zaowu"           # 早雾
@@ -172,6 +173,11 @@ CHARACTER_DB = {
     },
     CharIds.S_EXE: {
         "name": "Exe",
+        "rarity": "S",
+        "type": "limited",
+    },
+    CharIds.S_NITSA: {
+        "name": "妮夏",
         "rarity": "S",
         "type": "limited",
     },
@@ -629,9 +635,9 @@ BOARDS_REGISTRY = {
         
         # 文件映射
         "files": {
-            "csv": "限定棋盘安魂曲地图手动统计.csv",
-            "rules_txt": "限定棋盘安魂曲规则说明.txt",
-            "details_txt": "限定棋盘安魂曲详情.txt",
+            "csv": "限定棋盘[上半模板-安魂曲]地图手动统计.csv",
+            "rules_txt": "限定棋盘[上半模板-安魂曲]规则说明.txt",
+            "details_txt": "限定棋盘[上半模板-安魂曲]详情.txt",
         },
     },
 
@@ -714,9 +720,9 @@ BOARDS_REGISTRY = {
 
         # 文件映射（复用安魂曲文件，布局已硬编码）
         "files": {
-            "csv": "限定棋盘安魂曲地图手动统计.csv",
-            "rules_txt": "限定棋盘安魂曲规则说明.txt",
-            "details_txt": "限定棋盘安魂曲详情.txt",
+            "csv": "限定棋盘[上半模板-安魂曲]地图手动统计.csv",
+            "rules_txt": "限定棋盘[上半模板-安魂曲]规则说明.txt",
+            "details_txt": "限定棋盘[上半模板-安魂曲]详情.txt",
         },
     },
 
@@ -757,9 +763,9 @@ BOARDS_REGISTRY = {
 
         # 文件映射
         "files": {
-            "csv": "限定棋盘伊洛伊地图手动统计.csv",
-            "rules_txt": "限定棋盘伊洛伊规则说明.txt",
-            "details_txt": "限定棋盘伊洛伊详情.txt",
+            "csv": "限定棋盘[下半模板-伊洛伊]地图手动统计.csv",
+            "rules_txt": "限定棋盘[下半模板-伊洛伊]规则说明.txt",
+            "details_txt": "限定棋盘[下半模板-伊洛伊]详情.txt",
         },
     },
 
@@ -1025,6 +1031,92 @@ BOARDS_REGISTRY = {
             "csv": "限定棋盘Exe地图手动统计.csv",
             "rules_txt": "限定棋盘Exe规则说明.txt",
             "details_txt": "限定棋盘Exe详情.txt",
+        },
+    },
+
+    # ============================================================
+    # 限定棋盘：妮夏（1.6版本上半新限定，与伊洛伊 1.6 复刻共享上半卡池）
+    # ============================================================
+    "limited_nitsa": {
+        "display_name": "限定棋盘（妮夏）",
+        "board_type": "limited",
+        "enabled": True,
+
+        # S级角色
+        "s_character_id": CharIds.S_NITSA,
+
+        # A级角色池（1.6版本上半配置：薄荷/埃德嘉/阿德勒主池 + 哈尼娅/翳/海月赠礼池）
+        "a_pool_main_ids": [
+            CharIds.A_BOHE,
+            CharIds.A_AIDEJIA,
+            CharIds.A_ADELE,
+        ],
+        "a_pool_gift_only_ids": [
+            CharIds.A_HANIYA,
+            CharIds.A_YI,
+            CharIds.A_HAIYUE,
+        ],
+
+        # 于此同行（1.6版本上半配置：1阿德勒/10埃德嘉/29薄荷/37薄荷）
+        "companions_id_map": {
+            1: CharIds.A_ADELE,
+            10: CharIds.A_AIDEJIA,
+            29: CharIds.A_BOHE,
+            37: CharIds.A_BOHE,
+            "B1-0": CharIds.S_NITSA,
+        },
+
+        # 坐标布局
+        "layout_func": "get_limited_board_layout",
+
+        # 文件映射（资料文件待用户提供）
+        "files": {
+            "csv": "限定棋盘妮夏地图手动统计.csv",
+            "rules_txt": "限定棋盘妮夏规则说明.txt",
+            "details_txt": "限定棋盘妮夏详情.txt",
+        },
+    },
+
+    # ============================================================
+    # 限定棋盘：伊洛伊 1.6 复刻（1.6版本上半，与妮夏共享上半卡池布局与A池）
+    # ============================================================
+    "limited_iroi_1_6": {
+        "display_name": "限定棋盘（伊洛伊（1.6））",
+        "board_type": "limited",
+        "enabled": True,
+
+        # S级角色（复用原版伊洛伊 char id，角色未变，仅棋盘独立）
+        "s_character_id": CharIds.S_IROI,
+
+        # A级角色池（1.6版本上半配置，与妮夏共享：薄荷/埃德嘉/阿德勒主池 + 哈尼娅/翳/海月赠礼池）
+        "a_pool_main_ids": [
+            CharIds.A_BOHE,
+            CharIds.A_AIDEJIA,
+            CharIds.A_ADELE,
+        ],
+        "a_pool_gift_only_ids": [
+            CharIds.A_HANIYA,
+            CharIds.A_YI,
+            CharIds.A_HAIYUE,
+        ],
+
+        # 于此同行（1.6版本上半配置：1阿德勒/10埃德嘉/29薄荷/37薄荷，S角色为伊洛伊）
+        "companions_id_map": {
+            1: CharIds.A_ADELE,
+            10: CharIds.A_AIDEJIA,
+            29: CharIds.A_BOHE,
+            37: CharIds.A_BOHE,
+            "B1-0": CharIds.S_IROI,
+        },
+
+        # 坐标布局
+        "layout_func": "get_limited_board_layout",
+
+        # 文件映射（资料文件暂用原版伊洛伊同名文件，后续如需独立资料可替换）
+        "files": {
+            "csv": "限定棋盘[下半模板-伊洛伊]地图手动统计.csv",
+            "rules_txt": "限定棋盘[下半模板-伊洛伊]规则说明.txt",
+            "details_txt": "限定棋盘[下半模板-伊洛伊]详情.txt",
         },
     },
 
@@ -1755,7 +1847,7 @@ def get_requiem_board_layout():
     获取限定棋盘（安魂曲）的完整布局数据
     
     注意：与浔棋盘坐标完全相同，只有角色名不同
-    数据来源：限定棋盘安魂曲地图手动统计.csv
+    数据来源：限定棋盘[上半模板-安魂曲]地图手动统计.csv
     """
     MAIN_PATH_LAYOUT = [
         (5, 10, "起点", 0),
